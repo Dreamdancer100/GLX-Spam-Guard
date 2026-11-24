@@ -23,17 +23,17 @@
 
 ## 📸 Overview & Screenshots
 
-### 1️⃣ Main window
+### 1️⃣ Overview: mail server, mailboxes and log
 
-<p align="center"><img src="screenshots/01.png" alt="Main window" width="850"></p>
+<p align="center"><img src="screenshots/01.png" alt="Overview: mail server, mailboxes and log" width="850"></p>
 
-### 2️⃣ View 2
+### 2️⃣ Block senders and domains
 
-<p align="center"><img src="screenshots/02.png" alt="View 2" width="850"></p>
+<p align="center"><img src="screenshots/02.png" alt="Block senders and domains" width="850"></p>
 
-### 3️⃣ View 3
+### 3️⃣ Mail security report
 
-<p align="center"><img src="screenshots/03.png" alt="View 3" width="850"></p>
+<p align="center"><img src="screenshots/03.png" alt="Mail security report" width="850"></p>
 
 ---
 

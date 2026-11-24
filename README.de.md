@@ -23,17 +23,17 @@
 
 ## 📸 Überblick & Screenshots
 
-### 1️⃣ Hauptfenster
+### 1️⃣ Übersicht: Mailserver, Postfächer und Protokoll
 
-<p align="center"><img src="screenshots/01.png" alt="Hauptfenster" width="850"></p>
+<p align="center"><img src="screenshots/01.png" alt="Übersicht: Mailserver, Postfächer und Protokoll" width="850"></p>
 
-### 2️⃣ Ansicht 2
+### 2️⃣ Absender und Domains sperren
 
-<p align="center"><img src="screenshots/02.png" alt="Ansicht 2" width="850"></p>
+<p align="center"><img src="screenshots/02.png" alt="Absender und Domains sperren" width="850"></p>
 
-### 3️⃣ Ansicht 3
+### 3️⃣ Mail-Security-Bericht
 
-<p align="center"><img src="screenshots/03.png" alt="Ansicht 3" width="850"></p>
+<p align="center"><img src="screenshots/03.png" alt="Mail-Security-Bericht" width="850"></p>
 
 ---
 
