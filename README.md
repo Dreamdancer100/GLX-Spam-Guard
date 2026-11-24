@@ -21,6 +21,48 @@
 
 ---
 
+## 📖 About GLX Spam Guard
+
+### What it does
+
+Your mail server has a block list. If a domain is on it, Postfix rejects its mails already at the delivery attempt, so they never reach your mailbox. That is the hardest level there is, much stricter than a spam filter that only gives points and marks.
+
+Until now, maintaining this list meant: open a terminal, connect, type commands. This program does it for you. It connects to the server itself, adds, removes, shows the list and cleans up afterwards.
+
+### What is inside
+
+Built-in server connection: no PuTTY, no plink, no extra software. Enter your login once, password or private key, and press the connection test. Passwords are stored with Windows' own encryption, not in plain text: only your user account on this computer can read them.
+
+Add by hand: addresses or domains one per line, done. The spelling does not matter: name@example.com, example.com or @example.com all lead to the same result, so you can copy a sender address straight from the mail.
+
+Add from email files: put .eml files into the inbox folder, drag them into the window or pick them with a button. The program reads the sender itself.
+
+Clean, add and tidy up: one click works through the whole inbox: read, add on the server, cross-check with the server list and move finished files to "eingetragen". Files are only moved AFTER the cross-check, so no file disappears without the domain really being blocked.
+
+Automatic in the background: every five minutes the program checks for new files in the inbox and handles them on its own. Afterwards a message shows the numbers: how many mails, how many domains, how many new, how long it took.
+
+Spam list with search: the complete server list at a glance, every entry expandable. A summary at the top, a search field for "is this domain already on it?" and a right-click menu to remove single entries.
+
+History and report: every action is logged and evaluated by month. Plus a button that fetches the current mail security report from the server and opens it in the browser.
+
+Tray icon: the program keeps running in the background when you close the window. The icon in the notification area shows with a coloured dot whether a connection is up, and its menu leads back into the program.
+
+### Two safeguards that matter
+
+Your own domains are NEVER blocked. If you add them by mistake, the program rejects them, even when they turn up in an email by a detour.
+
+Forwarded mails are recognised. When your server forwards a message internally, it rewrites the sender, and suddenly your own domain is in the header. Without this detection the block list would cripple your own mail server. The program resolves the rewrite and takes the real domain.
+
+### Together with GLX Mail Guard
+
+If you have a Nextcloud, there is the app GLX Mail Guard. Both sync their block lists, and Mail Guard also cleans up the mail accounts that Nextcloud fetches from other providers. It is available at glx-tools.de.
+
+### And what it does not do
+
+It changes nothing in your mails and reads no content. Only the sender address is read from an .eml file, nothing more. The blocking logic itself stays where it belongs: on the server.
+
+---
+
 ## 📸 Overview & Screenshots
 
 ### 1️⃣ Overview: mail server, mailboxes and log

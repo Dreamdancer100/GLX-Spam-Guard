@@ -21,6 +21,48 @@
 
 ---
 
+## 📖 Über GLX Spam Guard
+
+### 🛡️ Was es leistet
+
+Auf deinem Mailserver liegt eine Sperrliste. Steht eine Domain darauf, weist Postfix ihre Mails schon beim Zustellversuch ab – sie erreichen dein Postfach also gar nicht erst. Das ist die härteste Stufe, die es gibt, deutlich schärfer als ein Spamfilter, der nur Punkte vergibt und markiert.
+
+Bisher hieß Pflege dieser Liste: Terminal öffnen, verbinden, Befehle tippen. Dieses Programm nimmt dir das ab. Es verbindet sich selbst mit dem Server, trägt ein, entfernt, zeigt die Liste und räumt hinterher auf.
+
+### ✨ Was drin steckt
+
+🔐 Eingebaute Serververbindung Kein PuTTY, kein plink, keine Zusatzsoftware. Zugangsdaten einmal eintragen – wahlweise Kennwort oder privater Schlüssel – und den Verbindungstest drücken. Kennwörter werden mit der Windows-eigenen Verschlüsselung abgelegt, nicht im Klartext: lesen kann sie nur dein Benutzerkonto auf diesem Rechner.
+
+✍️ Eintragen von Hand Adressen oder Domains untereinander ins Feld, fertig. Die Schreibweise ist egal – name@beispiel.de, beispiel.de oder @beispiel.de führen zum selben Ergebnis. Du kannst also eine Absenderadresse direkt aus der Mail kopieren.
+
+📧 Eintragen aus E-Mail-Dateien Lege .eml-Dateien in den Eingangsordner, zieh sie ins Fenster oder wähle sie über einen Knopf aus. Das Programm liest den Absender selbst heraus.
+
+🧹 Clean – Eintragen & Aufräumen Ein Klick arbeitet den ganzen Eingang ab: auslesen, auf dem Server eintragen, mit der Serverliste gegenprüfen und die erledigten Dateien nach „eingetragen“ verschieben. Verschoben wird erst NACH dem Gegencheck – so verschwindet keine Datei, ohne dass die Domain wirklich gesperrt wurde.
+
+⏱️ Selbsttätig im Hintergrund Alle fünf Minuten schaut das Programm nach, ob neue Dateien im Eingang liegen, und erledigt sie allein. Danach erscheint eine Meldung mit den Zahlen: wie viele Mails, wie viele Domains, wie viele neu, wie lange es gedauert hat.
+
+🔎 Spam-Liste mit Suche Die komplette Serverliste auf einen Blick, jeder Eintrag zum Aufklappen. Oben eine Zusammenfassung, ein Suchfeld für die Frage „steht diese Domain schon drauf?“ und ein Rechtsklick-Menü zum Entfernen einzelner Einträge.
+
+📊 Verlauf und Bericht Jeder Vorgang wird mitgeschrieben, ausgewertet nach Monaten. Dazu ein Knopf, der den aktuellen Mail-Security-Bericht vom Server holt und im Browser öffnet.
+
+🔘 Symbol in der Taskleiste Das Programm läuft im Hintergrund weiter, wenn du das Fenster schließt. Das Symbol im Infobereich zeigt mit einem farbigen Punkt, ob eine Verbindung steht, und führt über sein Menü zurück ins Programm.
+
+### 🛡️ Zwei Sicherungen, die zählen
+
+Eigene Domains werden NIE gesperrt. Trägst du sie versehentlich ein, weist das Programm sie ab – auch dann, wenn sie über Umwege in einer E-Mail auftauchen.
+
+Weitergeleitete Mails werden erkannt. Leitet dein Server eine Nachricht intern weiter, schreibt er den Absender um, und in der Kopfzeile steht plötzlich deine eigene Domain. Ohne diese Erkennung würde die Sperrliste den eigenen Mailserver lahmlegen. Das Programm löst die Umschreibung auf und nimmt die echte Domain.
+
+### 🤝 Zusammen mit dem GLX Mail Guard
+
+Hast du eine Nextcloud, gibt es dazu die App GLX Mail Guard. Beide gleichen ihre Sperrlisten ab, und der Mail Guard räumt auch die Mailkonten auf, die Nextcloud von anderen Anbietern abholt. Es gibt ihn auf glx-tools.de.
+
+### ⚖️ Und was es nicht macht
+
+Es verändert nichts an deinen Mails und liest keine Inhalte. Aus einer .eml wird ausschließlich die Absenderadresse gelesen, mehr nicht. Die Sperrlogik selbst bleibt dort, wo sie hingehört: auf dem Server.
+
+---
+
 ## 📸 Überblick & Screenshots
 
 ### 1️⃣ Übersicht: Mailserver, Postfächer und Protokoll
