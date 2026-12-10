@@ -94,6 +94,116 @@ Es verändert nichts an deinen Mails und liest keine Inhalte. Aus einer .eml wir
 
 ---
 
+<!-- glx-inhalt:start -->
+## 🔍 Was steckt drin
+
+### 🧭 Welches der vier Programme ist für dich?
+
+GLX Spam Guard, GLX MailGuard Server, GLX Mail Guard und GLX Mail Reload bilden zusammen den GLX Spamschutz. Jedes läuft an einer anderen Stelle:
+
+| Programm | Läuft auf | Gedacht für | Kurz gesagt |
+|---|---|---|---|
+| 💠 **GLX Spam Guard** | Windows-PC (Windows 10 oder 11, 64 Bit) | Wer seinen eigenen Mailserver (Plesk oder Linux mit Postfix) bequem vom Windows-PC aus pflegen will | Sperrt Absender per SSH direkt auf dem Mailserver, räumt Postfächer auf, holt den Mail-Security-Bericht |
+| 🖥️ **GLX MailGuard Server** | Eigener Mailserver (Linux mit Plesk und Postfix, PHP 8.2, MariaDB) | Wer einen eigenen Mailserver betreibt, auch mit Kunden-Domains, und alles als Web-App im Browser verwalten will (GLX Browser, Chrome, Edge, Firefox oder Safari, auch am Handy) | Blacklist und Whitelist des Servers, Domains und Postfächer aus Plesk, Regeln, Entsperranträge, Spam-Check und Bericht |
+| ☁️ **GLX Mail Guard** | Nextcloud 30 bis 34 mit der App Nextcloud Mail | Wer in Nextcloud Mail Konten bei Gmail, web.de, GMX oder anderen Anbietern abruft | Eine Sperrliste für alle Konten, Mails gesperrter Absender wandern in den Papierkorb |
+| 🔄 **GLX Mail Reload** | Nextcloud 31 bis 34 mit der App Nextcloud Mail | Alle, die Nextcloud Mail benutzen | Zeigt neue Mails ohne Neuladen der Seite und kopiert die Absender-Domain per Rechtsklick |
+
+### 🔗 So spielen die vier zusammen
+
+- 💠 ⇄ ☁️ **Spam Guard und Mail Guard** gleichen ihre Sperrlisten in beide Richtungen ab. Was in einem gesperrt oder freigegeben wird, steht danach auch im anderen.
+- 💠 ⇄ 🖥️ **Spam Guard und MailGuard Server** arbeiten mit derselben Sperrliste auf dem Mailserver. Seit MailGuard Server 0.2.6 verbindet sich der Spam Guard auch direkt mit ihm: Adresse eintragen, mit dem MailGuard-Konto anmelden, Zugriff erlauben, ein Token ist nicht nötig.
+- ☁️ ➜ 🖥️ **Mail Guard** sperrt Domains auf Wunsch per SSH auch auf dem Mailserver. Dafür nutzt er das Serverskript `spam-blacklist`, das mit dem Spam Guard kommt. Eine Sperrliste aus der Nextcloud (TXT) lässt sich im MailGuard Server importieren.
+- 🔄 ➜ 💠 **Mail Reload** legt per Rechtsklick in Nextcloud Mail die Absender-Domain (`@beispiel.de`) oder die ganze Adresse in die Zwischenablage. Im Spam Guard sperrst du sie dann mit „Aus Zwischenablage sperren“.
+- ✉️ **GLX Mail** (Windows und macOS): Ein Rechtsklick im Spam-Ordner setzt den Absender auf die Server-Blacklist. Das landet im Mail Guard und im MailGuard Server.
+
+### 🗂️ 11 Seiten in 5 Bereichen
+
+| Bereich | Seite | Was du dort machst |
+|---|---|---|
+| 🏠 Start | **Übersicht** | Server, Postfächer, Mail Guard, letzter Spam-Check und Protokoll auf einen Blick |
+| 🚫 Sperren | **Absender sperren** | Adressen oder Domains eintippen, aus E-Mail-Dateien lesen oder aus der Zwischenablage holen |
+| 🚫 Sperren | **Eingang** | Spam-Mails als `.eml` ablegen oder ins Fenster ziehen: Absender werden ausgelesen, gesperrt, die Dateien danach weggeräumt |
+| 🚫 Sperren | **Blacklist** | Alle gesperrten Domains und Adressen, mit Suche, Details, Freigeben, Export und Import |
+| 🚫 Sperren | **Whitelist** | IP-Adressen und Netze, die der Mailserver nie sperrt (z. B. das eigene Büro) |
+| 📬 Postfächer | **Postfächer** | Eigene IMAP-Postfächer bei anderen Anbietern (z. B. Gmail) und alle Postfächer auf dem Server mit Schalter „Spam-Check an/aus“ |
+| 📬 Postfächer | **Mail Guard** | Abgleich mit GLX Mail Guard in der Nextcloud, Sperrliste in beide Richtungen |
+| 📊 Auswertung | **Mail-Security-Bericht** | Spam, Viren, Blacklist, SPF, DKIM und DMARC, direkt im Programm |
+| 📊 Auswertung | **Verlauf und Protokoll** | Was wann gesperrt und aufgeräumt wurde, nach Monaten ausgewertet |
+| 🖥️ Server | **Domains und Postfächer** | Alle Domains, Subdomains und Postfächer vom Mailserver (Plesk), geholt beim Start und alle 6 Stunden; per Häkchen auswählen, was geprüft wird |
+| 🖥️ Server | **Verbindung** | SSH-Zugang zum Mailserver, Schlüssel, eigene Domains, Server-Skript einspielen |
+
+### 🚫 So wird gesperrt
+
+- ✍️ **Jede Schreibweise geht:** `name@beispiel.de`, `beispiel.de` oder `@beispiel.de`.
+- 📥 **Vier Wege hinein:** von Hand, aus `.eml`-Dateien (Eingang, Ziehen ins Fenster, Knopf), aus der Zwischenablage und per Import.
+- 🎯 **Adresse bleibt Adresse:** Eine einzelne Adresse sperrt nur diese Adresse. Große Anbieter wie gmail.com, gmx.de oder web.de werden nie als ganze Domain gesperrt.
+- 🧱 **Dreifach auf dem Mailserver:** Sender-Liste von Postfix, Kopfzeilen-Prüfung (Absenderzeile) und globale Plesk-Liste. Die Mails werden schon beim Einliefern abgewiesen.
+- 🗣️ **Abweisung in zwei Sprachen:** „Abgewiesen: Absender steht auf der Sperrliste“ / „Rejected: sender is on the block list“.
+- 🛡️ **Eigene Domains sind tabu:** Eigene Domains und ihre Subdomains werden nie gesperrt. Alle Domains auf dem Server gelten automatisch als eigene.
+- ↪️ **Weiterleitungen erkannt:** Schreibt der Server den Absender beim Weiterleiten um, nimmt GLX Spam Guard die echte Domain statt der eigenen.
+- 🔎 **Details zu jedem Eintrag:** Art, Datum und Uhrzeit, Grund oder Vermerk, Quelle (von Hand, Mail Guard, GLX Mail, Eingang, Import), in welchen Listen er steht, wie oft der Mailserver ihn abgewiesen hat, die letzten Abweisungen und der Verlauf auf dem Server. Dazu „Kopieren“, „Freigeben“ und „In Plesk global eintragen“.
+- 📤 **Export und Import:** Blacklist und Whitelist als CSV für Excel (mit Datum, Grund und Quelle) oder als Textdatei.
+
+### 🧹 Spam-Check in den Postfächern
+
+- 🖥️ **Auf dem eigenen Server:** Die angehakten Postfächer werden per SSH direkt auf dem Server durchsucht, ganz ohne Kennwort.
+- 🌍 **Bei anderen Anbietern:** Eigene Postfächer per IMAP, zum Beispiel bei Gmail.
+- 🗑️ **Papierkorb statt Löschen:** Mails von gesperrten Absendern kommen in den Papierkorb. Papierkorb, Gesendet, Entwürfe und Spam-Ordner bleiben unberührt.
+- ⏱️ **Von selbst:** Postfächer automatisch prüfen (Takt in Minuten einstellbar), Eingangsordner automatisch abarbeiten, dazu „Spam-Check jetzt“ (F5) und „Spam-Check abbrechen“.
+- 🔔 **Meldung unten rechts:** Nach einem Lauf mit Funden, im eingestellten Design, nimmt keinem Fenster den Fokus.
+
+### 📊 Der Mail-Security-Bericht
+
+GLX Spam Guard meldet sich per SSH an und liest die Daten nur. Auf dem Server wird nichts installiert, kein Skript und kein Zeitplan bleibt zurück.
+
+| Teil des Berichts | Was du siehst |
+|---|---|
+| 📈 Kacheln | Angenommene, abgewiesene und als Spam erkannte Mails, dazu „Geblockt“ |
+| 🌐 Top-Domains heute | Die häufigsten Absender-Domains mit Anzahl |
+| ⛔ Letzte Blockierungen | Domain, Anzahl und Uhrzeit |
+| 🧪 SpamAssassin | Als Spam erkannte Mails |
+| 🦠 ClamAV | Gefundene Viren und das Alter der Virensignaturen |
+| 🚫 Blacklist | Die Sperrliste und ihre Treffer |
+| 🔏 DNS | SPF, DKIM und DMARC je Domain und Subdomain, mit Zahl der Postfächer und Hinweisen, was fehlt |
+| 📨 DMARC-Reports | Die Auswertungen aus dem DMARC-Postfach |
+| ⚙️ Dienste | Zustand von Postfix, Dovecot, SpamAssassin und ClamAV |
+
+Auf Wunsch kommt der Bericht jeden Tag zur eingestellten Uhrzeit per Mail an den Empfänger deiner Wahl (Domains, DKIM-Selektor und DMARC-Postfach einstellbar). Die Ansicht passt auch aufs Handy.
+
+### 🔐 Verbindung zum Mailserver
+
+- 🔑 Anmeldung mit Kennwort oder privatem Schlüssel. Einen ed25519-Schlüssel erzeugt das Programm mit einem Klick, samt fertigem Befehl für den Server zum Kopieren.
+- 🧷 Der Schlüssel des Servers wird beim ersten Verbinden gemerkt und danach jedes Mal geprüft.
+- 🔒 Kennwörter liegen mit der Windows-eigenen Verschlüsselung ab, lesbar nur für dein Benutzerkonto.
+- 📜 Das Serverskript `spam-blacklist` spielt GLX Spam Guard selbst per SSH ein („Server-Skript einspielen“). Die alte Fassung bleibt als Sicherung daneben. Beim Start prüft das Programm, ob auf dem Server eine ältere Fassung liegt.
+
+### ⚙️ Einstellungen
+
+<details><summary>6 Seiten: Design, Sprache, Automatik und Windows, Täglicher Bericht, Lizenz, Updates</summary>
+
+| Seite | Was du einstellst |
+|---|---|
+| 🎨 Design | 12 Designs: GLX Neon, Dunkel, Hell, Schwarz, Ozean, Wald, Abendrot, Rubin, Sand, Lavendel, Silbermuschel und Hoher Kontrast |
+| 🌍 Sprache | Deutsch oder Englisch, gilt auch für das Menü im Infobereich, die Meldungen und den Bericht |
+| 🪟 Automatik und Windows | Postfächer automatisch prüfen, Eingang automatisch abarbeiten, Meldung nach jedem Lauf, Vermerk beim Sperren, beim Schließen im Infobereich weiterlaufen, mit Windows starten (still im Infobereich), Hauptfenster beim Windows-Start anzeigen |
+| 📨 Täglicher Bericht | Bericht jeden Tag verschicken, Uhrzeit, Empfänger, Domains, DKIM-Selektor, DMARC-Postfach |
+| 🔑 Lizenz | GLX-Token eintragen, prüfen oder entfernen |
+| ⬇️ Updates | Alle 6 Stunden bei glx-tools.de nachfragen; Updates sind digital unterschrieben und werden vor dem Start geprüft |
+
+</details>
+
+### 🧰 Bedienung
+
+- 🪟 Titelleiste, Menüs (Datei, Sperren, Bericht, Extras, Hilfe), Werkzeugleiste, Seitenleiste und Statusleiste wie in GLX Mail für Windows.
+- ↔️ Alle Bereiche und Tabellenspalten lassen sich verschieben, die Größen bleiben gespeichert.
+- 🔘 Symbol im Infobereich mit farbigem Punkt für den Verbindungsstatus.
+- ⌨️ Tasten: **F1** Hilfe · **F5** Spam-Check jetzt · **Strg+,** Einstellungen · **Esc** Pop-up oder Menü schließen.
+- 📖 Eingebaute Hilfe mit Suche in 10 Themen: Erste Schritte, Absender sperren, Eingang, Blacklist und Whitelist, Postfächer und Spam-Check, Mail Guard (Nextcloud), Mail-Security-Bericht, Verbindung und SSH-Schlüssel, Lizenz und Testzeit, Tasten.
+- 🧪 14 Tage alle Funktionen. Danach sammelt und zeigt GLX Spam Guard weiter, Funde werden vorgemerkt und nach dem Freischalten mit einem Klick gesperrt.
+<!-- glx-inhalt:end -->
+
+---
+
 ## 🧩 Systemanforderungen
 
 - Windows 10 oder Windows 11 (64 Bit)
