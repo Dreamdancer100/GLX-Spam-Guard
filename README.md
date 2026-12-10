@@ -120,6 +120,24 @@ For support: **info@glx-tools.de**
 
 ---
 
+<!-- glx-family:start -->
+## 🧭 The GLX program family
+
+GLX Spam Guard belongs to these GLX program groups:
+
+**GLX Mail & spam protection** · [show group](https://github.com/search?q=user%3ADreamdancer100+topic%3Aglx-mail&type=repositories)
+- [GLX Mail Server](https://github.com/Dreamdancer100/GLX-Mail-Server) – high-end mail server for your external mail accounts
+- [GLX Mail Windows](https://github.com/Dreamdancer100/GLX-Mail-Windows) – mail client for Windows with calendar and address book
+- [GLX Mail Postfach](https://github.com/Dreamdancer100/GLX-Mail-Postfach-Mailbox-) – your own GLX mailbox with calendar, address book and backup
+- [GLX Mail Guard](https://github.com/Dreamdancer100/GLX-Mail-Guard) – Nextcloud app: one block list for all mail accounts
+- [GLX MailGuard Server](https://github.com/Dreamdancer100/GLX-MailGuard-Server) – self-hosted spam and mail protection for your mail server
+- [GLX Mail Reload](https://github.com/Dreamdancer100/Nextcloud-GLX-Mail-Reload) – Nextcloud app that keeps Nextcloud Mail up to date
+
+🔎 [All GLX programs on GitHub](https://github.com/search?q=user%3ADreamdancer100+topic%3Aglx-tools&type=repositories)
+<!-- glx-family:end -->
+
+---
+
 ## 📄 License
 
 Copyright © 2026 GLX Tools – Gordon Lehmann. All rights reserved.  
