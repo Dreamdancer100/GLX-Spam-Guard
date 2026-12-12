@@ -241,7 +241,6 @@ GLX Spam Guard gehört zu diesen GLX Programmgruppen:
 - [GLX Mail Postfach](https://github.com/Dreamdancer100/GLX-Mail-Postfach-Mailbox-) – dein eigenes GLX Postfach mit Kalender, Adressbuch und Sicherung
 - [GLX Mail Guard](https://github.com/Dreamdancer100/GLX-Mail-Guard) – Nextcloud-App: eine Sperrliste für alle Mailkonten
 - [GLX MailGuard Server](https://github.com/Dreamdancer100/GLX-MailGuard-Server) – Spam- und Mailschutz für deinen eigenen Mailserver
-- [GLX Mail Reload](https://github.com/Dreamdancer100/Nextcloud-GLX-Mail-Reload) – Nextcloud-App, die Nextcloud Mail aktuell hält
 
 🔎 [Alle GLX Programme auf GitHub](https://github.com/search?q=user%3ADreamdancer100+topic%3Aglx-tools&type=repositories)
 <!-- glx-family:end -->
